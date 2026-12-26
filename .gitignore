@@ -1,0 +1,58 @@
+# Project toolchains, build artifacts, and releases
+.build-tools/
+artifacts/
+release/
+
+# Local agent notes and internal development plans
+AGENTS.md
+docs/superpowers/
+
+# .NET / C# build outputs and packages
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+packages/
+*.nupkg
+*.snupkg
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# Compiled binaries, symbols, and native/Zig build outputs
+*.exe
+*.dll
+*.pdb
+*.lib
+*.exp
+*.o
+*.obj
+.zig-cache/
+zig-out/
+
+# Runtime settings and temporary files
+Settings.json
+*.log
+*.tmp
+*.bak
+
+# IDE and editor files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+*.swp
+*~
+
+# OS metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

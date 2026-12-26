@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ApplicationManifest>src/App/app.manifest</ApplicationManifest>
+    <AssemblyName>HardwareMonitor</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6" Condition="'$(SkipHardwareLibrary)' != 'true'" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SingleFileNotices)' != ''">
+    <!-- The Windows LibreHardwareMonitor assembly does not use the Unix helpers. Keep the elevated host free of extracted runtime DLLs. -->
+    <PackageReference Include="Mono.Posix.NETStandard" Version="1.0.0" ExcludeAssets="all" />
+    <EmbeddedResource Include="$(SingleFileNotices)" LogicalName="Monitoring.Package.Licenses.zip" />
+    <EmbeddedResource Include="$(SingleFilePresentMon)" LogicalName="Monitoring.Package.PresentMon.exe" />
+    <EmbeddedResource Include="$(SingleFilePawnIo)" LogicalName="Monitoring.Package.PawnIO_setup.exe" Condition="'$(SingleFilePawnIo)' != ''" />
+  </ItemGroup>
+</Project>
